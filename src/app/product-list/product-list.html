@@ -1,0 +1,32 @@
+<h2>Products</h2>
+
+<input
+ type="text"
+ placeholder="Search product"
+ [(ngModel)]="searchText"
+/>
+
+<select [(ngModel)]="selectedCategory">
+  <option value="all">All</option>
+  <option value="electronics">Electronics</option>
+  <option value="fashion">Fashion</option>
+</select>
+
+<div *ngFor="let product of filteredProducts()">
+  <app-product-item
+    [product]="product"
+    (add)="addToCart($event)">
+  </app-product-item>
+</div>
+
+<hr>
+
+<h3>Cart ({{cart.length}} items)</h3>
+
+<ul>
+  <li *ngFor="let item of cart">
+    {{item.name}} - ${{item.price}}
+  </li>
+</ul>
+
+<h3>Total Price: ${{cartTotal()}}</h3>
